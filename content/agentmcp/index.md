@@ -68,6 +68,7 @@ order: 9
 - [dharmawan-id/anti-ai-slop](https://github.com/dharmawan-id/anti-ai-slop) — standar anti-slop dwibahasa (Inggris & Indonesia) dalam format skill, CLI, dan server MCP. `menulis`
 - [marketingskills](https://github.com/coreyhaines31/marketingskills) — playbook SEO teknis, CRO, dan *copywriting* siap pakai untuk agent. `marketing`
 - [vercel-labs/skills](https://github.com/vercel-labs/skills) — CLI terbuka (`npx skills`) untuk mencari dan memasang skill lintas agent. `tooling`
+- [find-skills](https://skills.sh/vercel-labs/skills/find-skills) — pandu agent mencari skill yang relevan di skills.sh, menilai kandidat dari jumlah pemasangan, lalu menyiapkan perintah pasangnya. `tooling` `skill` ⭐
 - [supabase/agent-skills](https://github.com/supabase/agent-skills) — best practice resmi Postgres, desain skema, dan SQL aman untuk Supabase. `database`
 - [cloudflare/skills](https://github.com/cloudflare/skills) — skill resmi untuk membangun di Cloudflare Workers & Agents SDK. `infra`
 - [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) — koleksi skill gamedev lintas engine (Godot, Unity, Three.js, Phaser) dan QA aset 2D. `gamedev` ⭐
