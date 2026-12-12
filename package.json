@@ -48,6 +48,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.4",
     "@vite-pwa/nuxt": "^1.1.1",
+    "github-slugger": "^2.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "markdownlint-cli2": "^0.24.0",
