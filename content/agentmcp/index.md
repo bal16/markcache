@@ -66,6 +66,7 @@ order: 9
 - [peteromallet/desloppify](https://github.com/peteromallet/desloppify) — scanner & skill refactoring untuk membersihkan *dead code*, duplikasi, dan *bloat* di repo hasil AI. `kode` ⭐
 - [nutlope/hallmark](https://github.com/nutlope/hallmark) — skill review desain anti-slop dengan pengecekan lintas *viewport* dan perbandingan *before/after*. `ui`
 - [dharmawan-id/anti-ai-slop](https://github.com/dharmawan-id/anti-ai-slop) — standar anti-slop dwibahasa (Inggris & Indonesia) dalam format skill, CLI, dan server MCP. `menulis`
+- [antislop](https://github.com/miqdadbadjuber/anti-slop) — buku aturan anti-slop untuk agent coding: 40 aturan bertingkat plus enam skill domain (UI, copywriting, aksesibilitas, layout mobile, piksel, kode) yang dimuat sesuai tugas. `ui` `menulis` `kode` ⭐
 - [marketingskills](https://github.com/coreyhaines31/marketingskills) — playbook SEO teknis, CRO, dan *copywriting* siap pakai untuk agent. `marketing`
 - [vercel-labs/skills](https://github.com/vercel-labs/skills) — CLI terbuka (`npx skills`) untuk mencari dan memasang skill lintas agent. `tooling`
 - [find-skills](https://skills.sh/vercel-labs/skills/find-skills) — pandu agent mencari skill yang relevan di skills.sh, menilai kandidat dari jumlah pemasangan, lalu menyiapkan perintah pasangnya. `tooling` `skill` ⭐
