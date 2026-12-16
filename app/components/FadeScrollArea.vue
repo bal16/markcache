@@ -7,7 +7,7 @@ import { ScrollArea } from './ui/scroll-area'
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 
 const rootRef = ref<HTMLElement | null>(null)
-const viewport = ref<HTMLElement | null>(null)
+const viewport = ref<Element | null>(null)
 const showTopFade = ref(false)
 const showBottomFade = ref(false)
 
@@ -20,9 +20,16 @@ function updateFades() {
   showBottomFade.value = vp.scrollTop + vp.clientHeight < vp.scrollHeight - 1
 }
 
+// The generated tsconfig mixes two DOM lib copies (dom + webworker), so our
+// Element types are structurally incompatible with ResizeObserver.observe's
+// parameter type (and even with each other). Accept unknown here and cast
+// straight to the exact expected parameter type.
+function observeResize(el: unknown) {
+  resizeObserver?.observe(el as Parameters<ResizeObserver['observe']>[0])
+}
+
 onMounted(() => {
-  viewport.value =
-    rootRef.value?.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]') ?? null
+  viewport.value = rootRef.value?.querySelector('[data-slot="scroll-area-viewport"]') ?? null
   if (!viewport.value) return
 
   viewport.value.addEventListener('scroll', updateFades, { passive: true })
@@ -30,11 +37,11 @@ onMounted(() => {
 
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(updateFades)
-    resizeObserver.observe(viewport.value)
+    observeResize(viewport.value)
     // Content height changes (e.g. collapsibles toggling) must re-evaluate
     // the bottom fade even without a scroll event.
     const content = viewport.value.firstElementChild
-    if (content) resizeObserver.observe(content)
+    if (content) observeResize(content)
   } else {
     window.addEventListener('resize', updateFades)
   }
