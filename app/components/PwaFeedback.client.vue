@@ -5,10 +5,8 @@ import { toast } from 'vue-sonner'
 
 const { $pwa } = useNuxtApp()
 
-// Indikator konektivitas: beri tahu pengguna saat offline bahwa
-// halaman terkurasi tetap tersedia dari cache service worker.
-// navigator.onLine di Android sering tetap true walau fisiknya mati,
-// jadi keputusan toast selalu difinalkan dengan tes fetch nyata.
+// navigator.onLine stays true on Android when physically offline, so
+// toast decisions are always confirmed with a real fetch.
 const online = useOnline()
 const wasOffline = ref(!online.value)
 
@@ -132,6 +130,4 @@ onMounted(() => {
 })
 </script>
 
-<template>
-  <!-- Komponen logika saja -->
-</template>
+<template></template>

@@ -26,10 +26,8 @@ export function useNavigationItem() {
     return (navigation.value ?? []).filter(Boolean).map(promote)
   })
 
-  // Domain grouping for the sidebar: a non-clickable heading per domain, all
-  // links stay flat (same concept as the landing page). `/directory` (Index) is
-  // already a fixed link at the top of the sidebar, so do not duplicate it in
-  // the Meta group.
+  // Flat links under non-clickable domain headings (ADR-006). Exclude
+  // /directory: the sidebar already pins it as the Index link.
   const groups = computed(() => {
     return DOMAIN_ORDER.map((domain) => ({
       domain,
@@ -46,7 +44,6 @@ export function useNavigationItem() {
   }
 }
 
-// ADR-006: top-level groups. Used by the landing page and sidebar (heading per domain).
 export const DOMAIN_ORDER = ['hiburan', 'dev', 'utilitas', 'meta'] as const
 export const DOMAIN_LABEL: Record<string, string> = {
   hiburan: 'Hiburan',

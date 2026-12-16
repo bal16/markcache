@@ -16,7 +16,6 @@ async function share() {
   const title = page.value?.title ?? document.title
   const text = page.value?.description ?? ''
 
-  // Web Share API bila tersedia (mobile/desktop yang mendukung).
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({ title, text, url })
@@ -27,7 +26,6 @@ async function share() {
     }
   }
 
-  // Fallback: salin URL + toast "tautan disalin".
   try {
     await navigator.clipboard.writeText(url)
     copied.value = true

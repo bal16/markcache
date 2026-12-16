@@ -20,10 +20,8 @@ function updateFades() {
   showBottomFade.value = vp.scrollTop + vp.clientHeight < vp.scrollHeight - 1
 }
 
-// The generated tsconfig mixes two DOM lib copies (dom + webworker), so our
-// Element types are structurally incompatible with ResizeObserver.observe's
-// parameter type (and even with each other). Accept unknown here and cast
-// straight to the exact expected parameter type.
+// Two DOM lib copies in tsconfig make our Element types incompatible with
+// ResizeObserver's; cast to its exact parameter type via unknown.
 function observeResize(el: unknown) {
   resizeObserver?.observe(el as Parameters<ResizeObserver['observe']>[0])
 }
@@ -38,8 +36,7 @@ onMounted(() => {
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(updateFades)
     observeResize(viewport.value)
-    // Content height changes (e.g. collapsibles toggling) must re-evaluate
-    // the bottom fade even without a scroll event.
+    // Toggling collapsibles changes content height without scrolling.
     const content = viewport.value.firstElementChild
     if (content) observeResize(content)
   } else {

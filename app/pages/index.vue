@@ -23,8 +23,6 @@ import {
 import type { Component } from 'vue'
 import { Button } from '~/components/ui/button'
 
-// import { GITHUB_URL } from '~/const'
-
 useSeoMeta({
   title: 'Direktori tautan terkurasi, ID-first',
   description:
@@ -116,7 +114,6 @@ function relativeDays(iso?: string): string | null {
   return new Intl.RelativeTimeFormat('id', { numeric: 'auto' }).format(-days, 'day')
 }
 
-// Kategori baru (0 ≤ usia ≤ NEW_CATEGORY_MAX_AGE_DAYS) dapat pill "Baru" di kartu.
 function isNewCategory(iso?: string): boolean {
   if (!iso) return false
   const t = Date.parse(iso)
@@ -187,7 +184,6 @@ const totalLinks = computed(() =>
   statCats.value.map((c) => countLinks(c.body)).reduce((a, b) => a + b, 0)
 )
 
-// Subkategori (H2) untuk preview chip di kartu.
 function subcategories(cat: (typeof cats.value)[number]): string[] {
   const links = cat.body?.toc?.links ?? []
   return links.filter((l) => l && l.depth === 2).map((l) => l.text)
@@ -203,11 +199,9 @@ function scrollToKategori() {
 </script>
 
 <template>
-  <!-- Noise Overlay -->
   <div class="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-20 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
 
   <div class="flex flex-col min-h-[calc(100vh-4rem)] relative z-10">
-    <!-- Hero Section -->
     <section class="flex-1 flex flex-col items-center justify-center py-24 text-center space-y-8 px-4">
       <h1 class="font-brand text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl text-balance">
         MarkCache
@@ -239,11 +233,6 @@ function scrollToKategori() {
             <span class="text-xs">⌘</span>K
           </kbd>
         </Button>
-        <!-- <Button variant="outline" as-child class="px-8 border-border/50 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300">
-          <NuxtLink :href="GITHUB_URL" target="_blank">
-            GitHub
-          </NuxtLink>
-        </Button> -->
       </div>
       <!-- Navigasi tersier: peta lengkap semua kategori + subkategori.
            Ditaruh di hero agar tidak mengambang di atas grid kategori. -->
@@ -255,7 +244,6 @@ function scrollToKategori() {
       </p>
     </section>
 
-    <!-- Bento Grid Categories Section (grouped by domain) -->
     <section id="kategori" class="container mx-auto pb-24 px-4 max-w-5xl scroll-mt-20">
       <div v-for="group in groups" :key="group.domain" class="mt-10 first:mt-0">
         <h2 class="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">
@@ -269,7 +257,6 @@ function scrollToKategori() {
             :class="j === 0 ? 'md:col-span-2' : 'md:col-span-1'"
             class="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 p-6 transition-all duration-300 hover:border-primary/50 dark:hover:border-primary/50 hover:bg-black/10 dark:hover:bg-white/10 hover:shadow-[0_0_30px_rgba(0,112,243,0.15)] active:scale-[0.98]"
           >
-            <!-- Spotlight background effect -->
             <div class="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
 
             <div class="relative z-10 flex flex-col h-full">
@@ -312,7 +299,6 @@ function scrollToKategori() {
         </div>
       </div>
 
-      <!-- Segera hadir: kategori belum terisi, tidak ada halaman kosong -->
       <div
         v-if="segeraHadir.length"
         class="mt-10 flex flex-wrap items-center gap-3 justify-center"

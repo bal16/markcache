@@ -43,7 +43,7 @@ export function useTocObserver(links: Ref<any[]>) {
     watch(
       links,
       () => {
-        // Use requestAnimationFrame or a small timeout to ensure DOM is ready
+        // Defer until the rendered headings exist in the DOM.
         setTimeout(() => {
           initObserver()
         }, 100)
@@ -59,13 +59,7 @@ export function useTocObserver(links: Ref<any[]>) {
   const scrollToId = (id: string) => {
     const el = document.getElementById(id)
     if (!el) return
-    // const top = el.getBoundingClientRect().top + window.scrollY - 100;
-    // console.log("🚀 ~ scrollToId ~ top:", top);
-
-    // window.scrollTo({ top, behavior: "smooth" });
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-
-    // console.log("🚀 ~ scrollToId ~ currentPosition:", window.scrollY);
     activeId.value = id
   }
 

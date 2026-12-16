@@ -9,22 +9,21 @@ const buttonRef = ref<ComponentPublicInstance | null>(null)
 async function toggle(originEl?: unknown) {
   const next = colorMode.value === 'dark' ? 'light' : 'dark'
 
-  // Tentukan titik origin untuk circular reveal
   const el = originEl || buttonRef.value
   if (typeof document !== 'undefined') {
-    let x = window.innerWidth / 2
-    let y = window.innerHeight / 2
+    let originX = window.innerWidth / 2
+    let originY = window.innerHeight / 2
     const node = (el as { $el?: unknown } | null)?.$el ?? el
     if (
       node &&
       typeof (node as { getBoundingClientRect?: unknown }).getBoundingClientRect === 'function'
     ) {
       const rect = (node as { getBoundingClientRect: () => DOMRect }).getBoundingClientRect()
-      x = rect.left + rect.width / 2
-      y = rect.top + rect.height / 2
+      originX = rect.left + rect.width / 2
+      originY = rect.top + rect.height / 2
     }
-    document.documentElement.style.setProperty('--vt-x', `${x}px`)
-    document.documentElement.style.setProperty('--vt-y', `${y}px`)
+    document.documentElement.style.setProperty('--vt-x', `${originX}px`)
+    document.documentElement.style.setProperty('--vt-y', `${originY}px`)
   }
 
   if (

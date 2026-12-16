@@ -73,7 +73,6 @@ export const useSearchEngine = () => {
   const colorMode = useColorMode()
   const { navigation, groups: navGroups } = useNavigationItem()
 
-  // Fetch static data generated at build time
   const { data: rawItems } = useAsyncData('search-index', () =>
     $fetch<RawSearchItem[]>('/api/search.json')
   )
@@ -140,7 +139,6 @@ export const useSearchEngine = () => {
   const defaultGroups = computed<SearchCommandGroup[]>(() => {
     const groups: SearchCommandGroup[] = []
 
-    // 1. Quick Link / Index
     const indexNode = navMap.value.get('/directory')
     groups.push({
       heading: 'Navigasi Utama',
@@ -157,7 +155,6 @@ export const useSearchEngine = () => {
       ],
     })
 
-    // 2. Categories grouped by Domain (Hiburan, Developer, Utilitas, Meta)
     for (const group of navGroups.value) {
       const items: SearchCommand[] = group.items.map((item) => ({
         id: item.path,
@@ -177,7 +174,6 @@ export const useSearchEngine = () => {
       }
     }
 
-    // 3. Quick Actions
     groups.push({
       heading: 'Aksi',
       items: [
@@ -204,12 +200,11 @@ export const useSearchEngine = () => {
   const commandGroups = computed<SearchCommandGroup[]>(() => {
     const trimmed = search.value.trim()
 
-    // Default state when search input is empty: show navigation & quick actions
     if (!trimmed) {
       return defaultGroups.value
     }
 
-    // Intercept action trigger '>'
+    // '>' prefix: action-only search.
     if (search.value.startsWith('>')) {
       const query = search.value.slice(1).trim().toLowerCase()
       const allActions = rawItems.value?.filter((i) => i.type === 'action') ?? [
@@ -260,7 +255,6 @@ export const useSearchEngine = () => {
     results.forEach((res) => {
       const item = res.item
 
-      // Theme commands
       if (item.type === 'action' && item.action?.startsWith('theme-')) {
         const theme = item.action.split('-')[1] || 'dark'
         let icon = Laptop
@@ -277,7 +271,6 @@ export const useSearchEngine = () => {
         return
       }
 
-      // Page level match
       if (item.level === 1) {
         const navNode = navMap.value.get(item.id)
         const icon = navNode?.icon
@@ -298,7 +291,6 @@ export const useSearchEngine = () => {
           },
         })
       } else {
-        // Section level match
         const subtitle = item.titles ? item.titles.slice(0, -1).join(' > ') : ''
         const snippet = getHighlightSnippet(item.content, res.matches)
 

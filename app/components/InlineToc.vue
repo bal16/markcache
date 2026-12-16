@@ -13,8 +13,7 @@ const open = ref(true)
 </script>
 
 <template>
-  <!-- Inline ToC for tablet (md–xl). Below xl the sidebar is still visible,
-       so the ToC does not need a drawer; above xl it moves to the right column. -->
+  <!-- Tablet only (md–xl): no right column yet, and no ToC drawer at this range. -->
   <Collapsible
     v-model:open="open"
     class="not-prose hidden border-y border-border/60 md:block xl:hidden"

@@ -50,8 +50,7 @@ defineOgImage('MarkCache.satori', {
     page.value?.description ?? 'Direktori tautan gratis terkurasi untuk pengguna Indonesia.',
 })
 
-// Client-side per-link filter via ?tag=xxx.
-// Lightweight parsing: hide li elements whose text does not contain the tag.
+// Client-only ?tag= filter: hide non-matching <li> instead of re-rendering.
 const activeTag = ref<string | null>(null)
 
 function escapeRe(s: string) {
@@ -149,8 +148,6 @@ watch(
         </template>
       </article>
 
-        <!-- Docs page footer (moved from the layout so it falls inside the
-             sticky ToC range; see the comment in app/layouts/docs.vue). -->
         <div class="mt-auto">
           <!-- End-of-reading action, available at every breakpoint. At tablet
                (md–xl) there is no ToC aside or drawer, so this is the only

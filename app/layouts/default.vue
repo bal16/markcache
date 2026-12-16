@@ -7,7 +7,6 @@ import Header from '~/components/Header.vue'
   <div
     class="grid min-h-screen grid-rows-[auto_1fr_auto] bg-background text-foreground"
   >
-    <!-- Header Component -->
     <Header />
     <slot />
     <Footer />
