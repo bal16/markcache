@@ -26,7 +26,7 @@ const { groups } = useNavigationItem()
         <SheetTitle>Menu</SheetTitle>
         <SheetDescription class="sr-only">Daftar kategori dan halaman MarkCache.</SheetDescription>
       </SheetHeader>
-      <ScrollArea class="h-full">
+      <ScrollArea class="flex-1 min-h-0">
         <div class="px-4 pb-4 grid gap-0.5">
           <NuxtLink
             to="/directory"
