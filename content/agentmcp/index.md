@@ -66,6 +66,8 @@ Superpowers mengambil alih alur kerja agent dari pembuatan spec sampai review. M
 - [figma-to-code-skill](https://github.com/applyagency/figma-to-code-skill) — konversi desain ke kode dengan loop validasi visual berulang hingga presisi piksel. `figma` `ui`
 - [heydamir/unslop](https://github.com/heydamir/unslop) — rapikan UI hasil *vibecoding* (gradasi ungu generik, spacing berantakan, label emoji) secara bertahap. `ui` ⭐
 - [nutlope/hallmark](https://github.com/nutlope/hallmark) — skill review desain anti-slop dengan pengecekan lintas *viewport* dan perbandingan *before/after*. `ui`
+- [logo-design](https://github.com/kaankiziltug/logo-design-skill) — pandu agent mendesain logo dari brief sampai berkas produksi. Mencakup konsep SVG geometris, pengujian di ukuran 16 px dan satu warna, varian ekspor, dan pustaka 1.400+ logo rujukan yang bisa dicari. `ui` `desain` ⭐
+- [web-asset-generator](https://github.com/alonw0/web-asset-generator) — buat favicon dan ikon aplikasi PWA dari logo atau teks slogan, lengkap dengan gambar Open Graph untuk berbagi ke media sosial. Tag meta HTML dan pemasangan ke framework web ikut disiapkan. `ui` `desain` ⭐
 
 ## Skills Menulis & Anti-Slop
 
