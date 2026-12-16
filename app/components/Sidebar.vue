@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import FadeScrollArea from '~/components/FadeScrollArea.vue'
 import SidebarItem from '~/components/SidebarItem.vue'
-import { ScrollArea } from '~/components/ui/scroll-area'
 
 const { groups } = useNavigationItem()
 </script>
@@ -9,7 +9,7 @@ const { groups } = useNavigationItem()
   <aside
     class="hidden w-64 shrink-0 border-r border-border/50 bg-background/80 backdrop-blur-md md:block h-[calc(100vh-3.5rem)] sticky top-14 z-40 transition-colors duration-300"
   >
-    <ScrollArea class="h-full">
+    <FadeScrollArea class="h-full">
       <div class="p-6 grid gap-0.5">
         <NuxtLink
           to="/directory"
@@ -32,6 +32,6 @@ const { groups } = useNavigationItem()
           />
         </template>
       </div>
-    </ScrollArea>
+    </FadeScrollArea>
   </aside>
 </template>

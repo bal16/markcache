@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
+import FadeScrollArea from './FadeScrollArea.vue'
 import SidebarItem from './SidebarItem.vue'
 import { Button } from './ui/button'
-import { ScrollArea } from './ui/scroll-area'
 import {
   Sheet,
   SheetContent,
@@ -26,7 +26,7 @@ const { groups } = useNavigationItem()
         <SheetTitle>Menu</SheetTitle>
         <SheetDescription class="sr-only">Daftar kategori dan halaman MarkCache.</SheetDescription>
       </SheetHeader>
-      <ScrollArea class="flex-1 min-h-0">
+      <FadeScrollArea class="flex-1 min-h-0">
         <div class="px-4 pb-4 grid gap-0.5">
           <NuxtLink
             to="/directory"
@@ -49,7 +49,7 @@ const { groups } = useNavigationItem()
             />
           </template>
         </div>
-      </ScrollArea>
+      </FadeScrollArea>
     </SheetContent>
   </Sheet>
 </template>
