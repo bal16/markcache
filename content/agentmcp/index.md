@@ -49,12 +49,9 @@ Superpowers mengambil alih alur kerja agent dari pembuatan spec sampai review. M
 - [mattpocock/skills](https://github.com/mattpocock/skills) — skill kecil untuk rekayasa sehari-hari: TDD, review kode, diagnosis bug, prototipe, handoff. Dirancang untuk dipilih satu-satu, bukan untuk mengambil alih proses. `skill` ⭐
 - [pstack](https://github.com/backnotprop/pstack) — prinsip dan skill rekayasa AI yang ketat dari Poteto, awalnya plugin Cursor. Kebanyakan skillnya berdiri sendiri dan bisa dipakai tanpa skill pstack lain. `skill` ⭐
 
-## Skills
+## Skills UI & Desain
 
-- [anthropics/skills](https://github.com/anthropics/skills) — skill resmi Anthropic: dokumen, komponen, hingga otomasi kantor. `skill` ⭐
-- [agentskills.io](https://agentskills.io/) — standar terbuka Agent Skills; format yang dibaca Claude Code dan OpenCode. `standar`
 - [rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) — ubah SVG statis jadi animasi 60 fps yang natural untuk React Native & SwiftUI. `animasi` ⭐
-- [bahasa-skills](https://github.com/alvinindra/bahasa-skills) — panduan menulis bahasa Indonesia sesuai EYD V & KBBI, bebas gaya AI kaku. `menulis` ⭐
 - [emilkowalski/skills](https://github.com/emilkowalski/skills) — panduan *design engineering* & mikro-animasi UI agar komponen tidak terasa generik. `ui` ⭐
 - [impeccable](https://github.com/pbakaus/impeccable) — panduan tipografi, kosakata desain, dan detektor *AI slop* agar UI tidak terlihat generik. `ui` `desain` ⭐
 - [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — koleksi *design intelligence* lokal (palet warna, pasangan font, layout, chart) untuk agent UI/UX. `ui` `ux` ⭐
@@ -67,13 +64,22 @@ Superpowers mengambil alih alur kerja agent dari pembuatan spec sampai review. M
 - [openai/skills](https://github.com/openai/skills) — katalog skill terstruktur (`figma-generate-design`, `figma-generate-library`) untuk variabel desain, library komponen, dan verifikasi visual. `figma` `desain`
 - [figma-console-mcp-skills](https://github.com/southleft/figma-console-mcp-skills) — kumpulan `SKILL.md` untuk ekspor token, audit aksesibilitas, dan analisis komponen berbasis MCP. `figma` `ui`
 - [figma-to-code-skill](https://github.com/applyagency/figma-to-code-skill) — konversi desain ke kode dengan loop validasi visual berulang hingga presisi piksel. `figma` `ui`
+- [heydamir/unslop](https://github.com/heydamir/unslop) — rapikan UI hasil *vibecoding* (gradasi ungu generik, spacing berantakan, label emoji) secara bertahap. `ui` ⭐
+- [nutlope/hallmark](https://github.com/nutlope/hallmark) — skill review desain anti-slop dengan pengecekan lintas *viewport* dan perbandingan *before/after*. `ui`
+
+## Skills Menulis & Anti-Slop
+
+- [bahasa-skills](https://github.com/alvinindra/bahasa-skills) — panduan menulis bahasa Indonesia sesuai EYD V & KBBI, bebas gaya AI kaku. `menulis` ⭐
 - [blader/humanizer](https://github.com/blader/humanizer) — bersihkan pola tulisan khas AI agar teks bahasa Inggris terdengar natural. `menulis`
 - [theclaymethod/unslop](https://github.com/theclaymethod/unslop) — audit & tulis ulang teks buatan AI agar terdengar manusiawi, lengkap dengan profil gaya tulisan sendiri. `menulis` ⭐
-- [heydamir/unslop](https://github.com/heydamir/unslop) — rapikan UI hasil *vibecoding* (gradasi ungu generik, spacing berantakan, label emoji) secara bertahap. `ui` ⭐
 - [peteromallet/desloppify](https://github.com/peteromallet/desloppify) — scanner & skill refactoring untuk membersihkan *dead code*, duplikasi, dan *bloat* di repo hasil AI. `kode` ⭐
-- [nutlope/hallmark](https://github.com/nutlope/hallmark) — skill review desain anti-slop dengan pengecekan lintas *viewport* dan perbandingan *before/after*. `ui`
 - [dharmawan-id/anti-ai-slop](https://github.com/dharmawan-id/anti-ai-slop) — standar anti-slop dwibahasa (Inggris & Indonesia) dalam format skill, CLI, dan server MCP. `menulis`
 - [antislop](https://github.com/miqdadbadjuber/anti-slop) — buku aturan anti-slop untuk agent coding: 40 aturan bertingkat plus enam skill domain (UI, copywriting, aksesibilitas, layout mobile, piksel, kode) yang dimuat sesuai tugas. `ui` `menulis` `kode` ⭐
+
+## Skills Domain & Tooling
+
+- [anthropics/skills](https://github.com/anthropics/skills) — skill resmi Anthropic: dokumen, komponen, hingga otomasi kantor. `skill` ⭐
+- [agentskills.io](https://agentskills.io/) — standar terbuka Agent Skills; format yang dibaca Claude Code dan OpenCode. `standar`
 - [marketingskills](https://github.com/coreyhaines31/marketingskills) — playbook SEO teknis, CRO, dan *copywriting* siap pakai untuk agent. `marketing`
 - [vercel-labs/skills](https://github.com/vercel-labs/skills) — CLI terbuka (`npx skills`) untuk mencari dan memasang skill lintas agent. `tooling`
 - [find-skills](https://skills.sh/vercel-labs/skills/find-skills) — pandu agent mencari skill yang relevan di skills.sh, menilai kandidat dari jumlah pemasangan, lalu menyiapkan perintah pasangnya. `tooling` `skill` ⭐
