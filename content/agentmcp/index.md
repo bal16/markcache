@@ -41,9 +41,16 @@ order: 9
 - [Oh My Pi](https://github.com/can1357/oh-my-pi) — coding agent terminal dengan LSP terintegrasi, *hash-anchored patching*, subagent paralel di worktree, dan REPL multi-bahasa. `agent` ⭐
 - [Antigravity CLI (agy)](https://github.com/google-antigravity/antigravity-cli) — CLI/TUI coding agent Google Antigravity dengan orkestrasi multi-step dan subagent, ringan untuk sesi SSH. `agent` ⭐
 
-## Skills
+## Metodologi & Framework Agent
+
+Superpowers mengambil alih alur kerja agent dari pembuatan spec sampai review. Matt Pocock dan pstack berbeda: skillnya kecil dan bisa dipilih satu-satu, jadi prosesnya tetap ditentukan engineer yang memakainya.
 
 - [Superpowers](https://github.com/obra/superpowers) — metodologi dev lengkap untuk agent: TDD, debugging, git worktree, penyelesaian konflik merge. `skill` ⭐
+- [mattpocock/skills](https://github.com/mattpocock/skills) — skill kecil untuk rekayasa sehari-hari: TDD, review kode, diagnosis bug, prototipe, handoff. Dirancang untuk dipilih satu-satu, bukan untuk mengambil alih proses. `skill` ⭐
+- [pstack](https://github.com/backnotprop/pstack) — prinsip dan skill rekayasa AI yang ketat dari Poteto, awalnya plugin Cursor. Kebanyakan skillnya berdiri sendiri dan bisa dipakai tanpa skill pstack lain. `skill` ⭐
+
+## Skills
+
 - [anthropics/skills](https://github.com/anthropics/skills) — skill resmi Anthropic: dokumen, komponen, hingga otomasi kantor. `skill` ⭐
 - [agentskills.io](https://agentskills.io/) — standar terbuka Agent Skills; format yang dibaca Claude Code dan OpenCode. `standar`
 - [rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) — ubah SVG statis jadi animasi 60 fps yang natural untuk React Native & SwiftUI. `animasi` ⭐
